@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('./partials/head.ejs', { title: "New Coffee" })%>
+  <body>
+    <%- include('./partials/navbar.ejs') %>
+
+    <form action="/coffees" method="post">
+      <div>
+        <label for="name">Coffee Name</label>
+        <input type="text" name="name" id="name" required />
+      </div>
+      <div>
+        <label for="size">Coffee Size</label>
+        <select name="size" id="size">
+          <option value="">Please Select a Coffee Size</option>
+          <option value="small">Small</option>
+          <option value="medium">Medium</option>
+          <option value="large">Large</option>
+        </select>
+      </div>
+      <div>
+        <label for="description">Description</label>
+        <textarea id="description" name="description" maxlength="150">
+        </textarea>
+      </div>
+      <div>
+        <label for="image">Enter a Image URL</label>
+        <input type="text" name="coffeeImage" id="image" />
+      </div>
+
+      <button type="submit">Add Your Coffee</button>
+    </form>
+  </body>
+</html>

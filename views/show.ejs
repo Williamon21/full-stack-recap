@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('./partials/head.ejs', { title: coffee.name })%>
+  <body>
+    <%- include('./partials/navbar.ejs')%>
+
+    <div>
+      <h1><%= coffee.name %></h1>
+      <p>Size: <%= coffee.size %></p>
+      <p>Description: <%= coffee.description %></p>
+      <img class='coffee-image' src="<%= coffee.coffeeImage %>" alt="<%= coffee.name%>" />
+    </div>
+    <div>
+        <form action="/coffees/<%= coffee._id %>?_method=DELETE" method="post">
+            <button>Delete Coffee</button>
+        </form>
+        <a href="/coffees/<%= coffee._id%>/edit">
+            <button>Edit Coffee</button>
+        </a>
+    </div>
+  </body>
+</html>

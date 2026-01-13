@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('./partials/head.ejs', { title: "Edit Coffee" })%>
+  <body>
+    <%- include('./partials/navbar.ejs') %>
+
+    <form action="/coffees/<%= coffee._id%>?_method=PUT" method="post">
+      <div>
+        <label for="name">Coffee Name</label>
+        <input type="text" name="name" id="name" value="<%= coffee.name %>" required />
+      </div>
+      <div>
+        <label for="size">Coffee Size</label>
+        <select name="size" id="size">
+          <option value="">Please Select a Coffee Size</option>
+          <option value="Small" <%= coffee.size === 'Small' ? 'selected' : '' %> >Small</option>
+          <option value="Medium"  <%= coffee.size === 'Medium' ? 'selected' : '' %>>Medium</option>
+          <option value="Large"  <%= coffee.size === 'Large' ? 'selected' : '' %>>Large</option>
+        </select>
+      </div>
+      <div>
+        <label for="description">Description</label>
+        <textarea id="description" name="description" maxlength="150">
+             <%= coffee.description %>
+        </textarea>
+      </div>
+      <div>
+        <label for="image">Enter a Image URL</label>
+        <input type="text" name="coffeeImage" id="image" value="<%= coffee.coffeeImage %>"/>
+      </div>
+
+      <button type="submit">Add Your Coffee</button>
+    </form>
+  </body>
+</html>
